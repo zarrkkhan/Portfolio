@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import sculpture from "../assets/cyber-sculpture.asset.json";
-import { ArrowDown, ArrowUpRight, Code2, Globe2, Menu, ShieldCheck, X } from "lucide-react";
+import cyberCore from "../assets/cyber-core.asset.json";
+import { ArrowDown, ArrowUpRight, Clapperboard, Code2, Globe2, PenTool, Menu, ShieldCheck, X } from "lucide-react";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const sections = ["About", "Focus", "Projects", "Contact"];
+const sections = ["About", "Focus", "Creative", "Projects", "Contact"];
 const explorations = [
   { number: "01", title: "Understanding the invisible.", category: "CYBERSECURITY", description: "Exploring digital threats, security fundamentals, and the principles that keep systems safe.", icon: ShieldCheck },
   { number: "02", title: "Thinking like an attacker.", category: "ETHICAL HACKING", description: "Learning to question assumptions and investigate vulnerabilities responsibly, in authorized environments.", icon: Globe2 },
@@ -42,12 +42,13 @@ function Index() {
 
       <main>
         <section className="opening" id="home" aria-labelledby="main-title">
-          <div className="opening-art" aria-hidden="true"><img src={sculpture.url} alt="" width={1792} height={1008} fetchPriority="high" /><div className="art-shade" /></div>
+          <div className="opening-art" aria-hidden="true"><img src={cyberCore.url} alt="" width={1792} height={1008} fetchPriority="high" /><div className="art-shade" /><div className="scan-sweep" /></div>
           <div className="opening-coordinate mono">PORTFOLIO / 01 — INTRODUCTION</div>
           <div className="opening-content">
             <div className="eyebrow"><span className="status-dot" /> CURIOUS MIND. SECURITY-DRIVEN.</div>
             <h1 id="main-title">ZARK SAEED<br /><span>KHAN LODHI</span><span className="title-period">.</span></h1>
             <div className="professional-title mono"><span /> BS CYBER SECURITY STUDENT</div>
+            <div className="terminal-line mono"><span className="prompt">zark@portfolio:~$</span> whoami<span className="cursor" aria-hidden="true" /></div>
             <p className="opening-description">Exploring the intersection of cybersecurity,<br className="desktop-break" /> technology, and creativity.</p>
             <a className="primary-link" href="#projects">Explore my projects <ArrowUpRight size={19} /></a>
           </div>
@@ -55,7 +56,7 @@ function Index() {
           <div className="opening-bottom"><a href="#about" className="scroll-link"><span className="scroll-icon"><ArrowDown size={15} /></span><span className="mono">SCROLL TO DISCOVER</span></a><span className="location mono">ISLAMABAD, PAKISTAN <span>33.6844° N / 73.0479° E</span></span></div>
         </section>
 
-        <div className="discipline-strip mono"><span>CYBERSECURITY</span><span className="strip-plus">+</span><span>ETHICAL HACKING</span><span className="strip-plus">+</span><span>WEB DEVELOPMENT</span><span className="strip-plus">+</span><span>ALWAYS LEARNING</span><span className="strip-plus">+</span></div>
+        <div className="discipline-strip mono"><span>CYBERSECURITY</span><span className="strip-plus">+</span><span>ETHICAL HACKING</span><span className="strip-plus">+</span><span>WEB DEVELOPMENT</span><span className="strip-plus">+</span><span>GRAPHIC DESIGN</span><span className="strip-plus">+</span><span>VIDEO EDITING</span><span className="strip-plus">+</span><span>ALWAYS LEARNING</span><span className="strip-plus">+</span></div>
 
         <section className="about-section section-shell" id="about" aria-labelledby="about-title">
           <div className="section-label mono"><span>01 / ABOUT ME</span><span>A MIND IN PROGRESS</span></div>
@@ -67,8 +68,17 @@ function Index() {
 
         <section className="focus-section section-shell" id="focus" aria-labelledby="focus-title"><div className="section-label mono"><span>02 / AREAS OF FOCUS</span><span>THE NEXT CHAPTER</span></div><div className="section-heading"><h2 id="focus-title">Driven by <em>curiosity.</em></h2><p>Three intersections. One evolving journey.</p></div><div className="focus-grid">{explorations.map(({ number, title, category, description, icon: Icon }) => <article className="focus-item" key={number}><div className="focus-top"><span className="mono">{number}</span><Icon size={25} strokeWidth={1.2} /></div><div className="eyebrow mono">{category}</div><h3>{title}</h3><p>{description}</p><span className="learning-label mono"><span className="status-dot" /> EXPLORING & LEARNING</span></article>)}</div></section>
 
+        <section className="creative-section section-shell" id="creative" aria-labelledby="creative-title">
+          <div className="section-label mono"><span>03 / THE CREATIVE SIDE</span><span>BEYOND THE TERMINAL</span></div>
+          <div className="section-heading"><h2 id="creative-title">Designed to be <em>seen.</em></h2><p>Security protects ideas. Design and motion give them a voice.</p></div>
+          <div className="creative-grid">
+            <article className="creative-item"><div className="creative-visual design-visual" aria-hidden="true"><div className="artboard"><span className="handle h1" /><span className="handle h2" /><span className="handle h3" /><span className="handle h4" /><div className="shape-a" /><div className="shape-b" /></div><span className="visual-coordinate mono">LAYOUT · TYPE · COLOR</span></div><div className="creative-copy"><div className="focus-top"><span className="mono">A</span><PenTool size={24} strokeWidth={1.2} /></div><span className="project-category mono">GRAPHIC DESIGNING</span><h3>Visual identity with intent.</h3><p>Creating visuals that communicate clearly, using composition, typography, and color to give ideas a distinct identity.</p></div></article>
+            <article className="creative-item"><div className="creative-visual video-visual" aria-hidden="true"><div className="timeline"><div className="track"><i style={{ width: "34%" }} /><i style={{ width: "22%" }} /><i style={{ width: "28%" }} /></div><div className="track"><i style={{ width: "18%" }} /><i style={{ width: "40%" }} /><i style={{ width: "20%" }} /></div><div className="track audio"><i style={{ width: "88%" }} /></div><span className="playhead" /></div><span className="visual-coordinate mono">CUT · PACE · STORY</span></div><div className="creative-copy"><div className="focus-top"><span className="mono">B</span><Clapperboard size={24} strokeWidth={1.2} /></div><span className="project-category mono">VIDEO EDITING</span><h3>Stories, frame by frame.</h3><p>Shaping footage into engaging stories through pacing, cuts, and visual rhythm.</p></div></article>
+          </div>
+        </section>
+
         <section className="projects-section section-shell" id="projects" aria-labelledby="projects-title">
-          <div className="section-label mono"><span>03 / SELECTED PROJECTS</span><span>FROM THEORY TO PRACTICE</span></div>
+          <div className="section-label mono"><span>04 / SELECTED PROJECTS</span><span>FROM THEORY TO PRACTICE</span></div>
           <div className="section-heading"><h2 id="projects-title">Ideas into <em>action.</em></h2><p>Explorations in security. Experiences on the web.</p></div>
           <div className="real-projects">
             <article className="featured-project blackout-project">
@@ -86,7 +96,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="contact-section section-shell" id="contact" aria-labelledby="contact-title"><div className="section-label mono"><span>04 / LET’S CONNECT</span><span>GOOD IDEAS START WITH A CONVERSATION</span></div><div className="contact-grid"><h2 id="contact-title">Let’s explore<br /><em>what’s next.</em><span className="title-period">↗</span></h2><div><p>Have an idea, a learning opportunity, or an interest in cybersecurity? I’m open to meaningful conversations and growing together.</p><a className="email-link" href="mailto:zarkkhan818@gmail.com">zarkkhan818@gmail.com <ArrowUpRight size={20} /></a><span className="email-note mono">SAY HELLO. LET’S START A CONVERSATION.</span></div></div></section>
+        <section className="contact-section section-shell" id="contact" aria-labelledby="contact-title"><div className="section-label mono"><span>05 / LET’S CONNECT</span><span>GOOD IDEAS START WITH A CONVERSATION</span></div><div className="contact-grid"><h2 id="contact-title">Let’s explore<br /><em>what’s next.</em><span className="title-period">↗</span></h2><div><p>Have an idea, a learning opportunity, or an interest in cybersecurity? I’m open to meaningful conversations and growing together.</p><a className="email-link" href="mailto:zarkkhan818@gmail.com">zarkkhan818@gmail.com <ArrowUpRight size={20} /></a><span className="email-note mono">SAY HELLO. LET’S START A CONVERSATION.</span></div></div></section>
       </main>
       <footer className="site-footer"><a href="#home" className="wordmark" aria-label="Zark Khan — back to top">ZK<span>.</span></a><span className="mono">© {new Date().getFullYear()} ZARK SAEED KHAN LODHI</span><a href="#home" className="back-top mono">BACK TO TOP <ArrowUpRight size={16} /></a></footer>
     </div>
