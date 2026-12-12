@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio as a single editorial page with hash navigation between its sections, because the brief calls for an integrated cinematic experience.
+- Define visual colors and typography in src/styles.css semantic tokens, so the restrained identity remains consistent.
+- Import generated artwork through Lovable Assets JSON pointers, so media stays out of the source repository.
+- Use owner-supplied project descriptions and external URLs without adding unverified claims, to preserve the accuracy of the portfolio.
